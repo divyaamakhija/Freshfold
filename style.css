@@ -1,0 +1,304 @@
+/* ── RESET & ROOT VARIABLES ────────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --navy:   #0f1f38;
+  --sky:    #e8f4fd;
+  --accent: #3b82f6;
+  --foam:   #f0f9ff;
+  --bubble: #bfdbfe;
+  --text:   #1e293b;
+  --muted:  #64748b;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--foam);
+  color: var(--text);
+}
+
+
+/* ── NAVBAR ────────────────────────────────────────────── */
+nav {
+  background: var(--navy);
+  height: 64px;
+  line-height: 64px;
+  padding: 0 40px;
+  white-space: nowrap;
+}
+
+.nav-logo {
+  display: inline;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+
+.nav-logo span {
+  color: var(--accent);
+}
+
+.nav-links {
+  display: inline;
+  margin-left: 40px;
+}
+
+.nav-links a {
+  display: inline;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-right: 32px;
+  letter-spacing: 0.3px;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover {
+  color: #fff;
+}
+
+.nav-user {
+  display: inline;
+  float: right;
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.nav-user .avatar {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  text-align: center;
+  line-height: 32px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+
+/* ── HERO SECTION ──────────────────────────────────────── */
+.hero {
+  height: calc(100vh - 64px);
+  background: linear-gradient(135deg, var(--foam) 0%, var(--sky) 60%, var(--bubble) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(191,219,254,0.5) 0%, transparent 70%);
+  top: -100px;
+  right: 15vw;
+  pointer-events: none;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 70%);
+  bottom: 40px;
+  left: 5vw;
+  pointer-events: none;
+}
+
+.hero-inner {
+  height: 100%;
+  font-size: 0;
+  text-align: left;
+}
+
+.hero-inner::before {
+  content: '';
+  display: inline-block;
+  height: 100%;
+  vertical-align: middle;
+}
+
+
+/* ── LEFT DIV ──────────────────────────────────────────── */
+.hero-left {
+  display: inline-block;
+  vertical-align: middle;
+  width: 50%;
+  padding: 0 5vw;
+  font-size: 1rem;
+  animation: slideUp 0.8s ease both;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: var(--bubble);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 22px;
+}
+
+.hero-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 3.5vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.12;
+  color: var(--navy);
+  margin-bottom: 20px;
+}
+
+.hero-heading em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.hero-desc {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 440px;
+  margin-bottom: 36px;
+}
+
+.hero-btn {
+  display: inline-block;
+  background: var(--navy);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 15px 34px;
+  border-radius: 50px;
+  letter-spacing: 0.3px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(15,31,56,0.22);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.hero-btn:hover {
+  background: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(59,130,246,0.35);
+}
+
+.hero-stats {
+  margin-top: 40px;
+}
+
+.stat {
+  display: inline-block;
+  margin-right: 32px;
+}
+
+.stat-number {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+
+/* ── RIGHT DIV ─────────────────────────────────────────── */
+.hero-right {
+  display: inline-block;
+  vertical-align: middle;
+  width: 48%;
+  text-align: center;
+  font-size: 1rem;
+  animation: fadeIn 1s 0.3s ease both;
+}
+
+.hero-image-wrapper {
+  display: inline-block;
+  position: relative;
+  width: 82%;
+  max-width: 420px;
+}
+
+.hero-img {
+  width: 100%;
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(15,31,56,0.16);
+  display: block;
+  object-fit: cover;
+  height: 54vh;
+}
+
+.float-card {
+  display: inline-block;
+  position: absolute;
+  bottom: -18px;
+  left: -28px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 12px 18px;
+  box-shadow: 0 8px 24px rgba(15,31,56,0.12);
+  font-size: 0.82rem;
+  white-space: nowrap;
+  animation: float 3s ease-in-out infinite;
+}
+
+.float-card .check {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  background: #dcfce7;
+  border-radius: 50%;
+  color: #16a34a;
+  text-align: center;
+  line-height: 22px;
+  font-size: 0.7rem;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.float-card strong {
+  vertical-align: middle;
+  color: var(--text);
+}
+
+
+/* ── ANIMATIONS ────────────────────────────────────────── */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
